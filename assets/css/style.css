@@ -18,13 +18,13 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"Nunito Sans","Avenir Next","Avenir",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{line-height:1.2;margin:0 0 .6em;font-weight:800;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Jost","Futura","Futura BT",sans-serif;line-height:1.15;margin:0 0 .6em;font-weight:500;letter-spacing:0}
 h1{font-size:clamp(2rem,4.6vw,3.3rem)}
 h2{font-size:clamp(1.55rem,3vw,2.3rem)}
-h3{font-size:1.15rem;font-weight:700}
+h3{font-size:1.2rem;font-weight:600}
 p{margin:0 0 1em}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.9em}
@@ -223,3 +223,15 @@ img.contain{object-fit:contain !important;background:#fff;padding:14px}
 @media (max-width:620px){.values .wrap{grid-template-columns:1fr}.value{border-right:0;border-bottom:1px solid rgba(255,255,255,.18)}}
 .icon[style] svg{stroke:#fff}
 .map-info{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px;padding:20px 22px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius)}
+
+/* Font mengikuti e-catalogue ARMOR:
+   Futura -> Jost (judul), Avenir -> Nunito Sans (teks), Cocogoose -> Jost semibold (label), Plantagenet -> Crimson Pro (tagline) */
+.eyebrow,.num,.stat b,.step::before,.hero-badge,.site-footer h4,th,.btn{font-family:"Jost","Futura",sans-serif}
+.eyebrow{font-weight:600;letter-spacing:.2em}
+.stat b,.step::before{font-weight:600}
+.hero-badge{font-weight:600}
+.btn{font-weight:600;letter-spacing:.01em}
+.hero h1{font-weight:500}
+.hero h1 em{font-weight:600}
+.tagline{display:block;font-family:"Crimson Pro","Plantagenet Cherokee",Georgia,serif;font-size:1.45rem;color:#f1ece4;margin-bottom:.5em;letter-spacing:.01em}
+.value b,.card h3{font-family:"Jost","Futura",sans-serif}

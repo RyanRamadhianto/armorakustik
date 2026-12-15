@@ -80,7 +80,7 @@ function layout({ path, title, description, body, current, schema = [] }) {
 <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Crimson+Pro:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=${cssVer}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
@@ -343,7 +343,7 @@ function homePage() {
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Block the noise. Keep the comfort.</span>
+      <span class="tagline">Block the Noise. Keep the Comfort.</span>
       <h1>Panel & plafon akustik ARMOR, <em>tahan api A2 dan NRC hingga 0.9</em></h1>
       <p class="lead">Ceiling tiles bersertifikat CE, cloud panel, baffle, wall panel dan sandwich panel untuk kantor, sekolah, hotel dan gedung komersial. Kirim ukuran ruangan, tim teknis kami rekomendasikan produk dan jumlahnya secara gratis.</p>
       <div class="btn-row"><a class="btn btn-wa" href="${wa(defaultWa)}" target="_blank" rel="noopener">${waIcon}Minta penawaran</a><a class="btn btn-ghost" href="#produk-armor">Lihat produk</a></div>
