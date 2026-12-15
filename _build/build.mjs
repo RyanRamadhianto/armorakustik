@@ -6,7 +6,8 @@ import { createHash } from "node:crypto";
 const cssVer = createHash("md5").update(readFileSync("assets/css/style.css")).digest("hex").slice(0, 8);
 import { site, stats, clients, steps, materials, icons } from "./content.mjs";
 import { products, terms, pillars, certs, values } from "./products.mjs";
-const allPages = [...products, ...materials];
+import { booths } from "./booths.mjs";
+const allPages = [...products, ...booths, ...materials];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const strip = (s) => s.replace(/<[^>]+>/g, "");
@@ -54,6 +55,7 @@ function layout({ path, title, description, body, current, schema = [] }) {
   const li = (m) => `<li><a href="/${m.slug}/"${current === m.slug ? ' aria-current="page"' : ""}>${esc(m.menu)}</a></li>`;
   const navProducts = products.map(li).join("");
   const navItems = materials.map(li).join("");
+  const navBooths = booths.map(li).join("");
   const cur = (k) => (current === k ? ' aria-current="page"' : "");
   return `<!doctype html>
 <html lang="id">
@@ -88,6 +90,7 @@ function layout({ path, title, description, body, current, schema = [] }) {
     <ul class="menu" id="menu">
       <li><a href="/"${cur("home")}>Beranda</a></li>
       <li class="has-sub"><a href="/#produk-armor">Produk ARMOR</a><ul class="sub">${navProducts}</ul></li>
+      <li class="has-sub"><a href="/#booth">Booth</a><ul class="sub">${navBooths}</ul></li>
       <li class="has-sub"><a href="/#material">Material Lain</a><ul class="sub">${navItems}</ul></li>
       <li><a href="/#ketentuan">Ketentuan</a></li>
       <li><a href="/tentang/"${cur("tentang")}>Tentang</a></li>
@@ -109,6 +112,8 @@ ${body}
       <div>
         <h4>Produk ARMOR</h4>
         <ul>${products.map((m) => `<li><a href="/${m.slug}/">${esc(m.menu)}</a></li>`).join("")}</ul>
+        <h4 style="margin-top:22px">Booth</h4>
+        <ul>${booths.map((m) => `<li><a href="/${m.slug}/">${esc(m.menu)}</a></li>`).join("")}</ul>
         <h4 style="margin-top:22px">Material lain</h4>
         <ul>${materials.map((m) => `<li><a href="/${m.slug}/">${esc(m.menu)}</a></li>`).join("")}</ul>
       </div>
@@ -252,7 +257,7 @@ function specTables(m) {
     </tbody></table></div>
     <p class="note">${esc(m.specNote)}</p>`;
   }
-  return `<div class="head"><span class="eyebrow">Spesifikasi teknis</span><h2>Data dari katalog ARMOR 2026</h2><p class="lead">Tidak yakin ukuran dan ketebalan mana yang tepat? Ceritakan ruangannya, kami yang menyarankan.</p></div>
+  return `<div class="head"><span class="eyebrow">Spesifikasi</span><h2>${m.booth ? "Fitur & konfigurasi" : "Data dari katalog ARMOR 2026"}</h2><p class="lead">Tidak yakin ukuran dan ketebalan mana yang tepat? Ceritakan ruangannya, kami yang menyarankan.</p></div>
     ${m.tables
       .map(
         (t) => `<h3 style="margin-top:28px">${esc(t.title)}</h3>
@@ -274,12 +279,12 @@ function materialPage(m) {
       <h1>${m.h1}</h1>
       <p class="lead">${m.lead}</p>
       <div class="btn-row"><a class="btn btn-wa" href="${wa(m.waText)}" target="_blank" rel="noopener">${waIcon}Minta harga</a><a class="btn btn-ghost" href="#spesifikasi">Lihat pilihan</a></div>
-      <p class="reassure">${m.tables ? "Spesifikasi dari katalog ARMOR 2026 · Minimal order 500 m² / 75 pcs" : "Hitung kebutuhan gratis · Material yang dipakai di 500+ proyek tim NSA"}</p>
+      <p class="reassure">${m.booth ? "Konsultasi gratis · Harga per unit · Dipasang tim NSA" : m.tables ? "Spesifikasi dari katalog ARMOR 2026 · Minimal order 500 m² / 75 pcs" : "Hitung kebutuhan gratis · Material yang dipakai di 500+ proyek tim NSA"}</p>
     </div>
     <div class="hero-media${m.contain ? " on-white" : ""}">${imgC(m.hero[0], m.hero[1], m.contain, 'fetchpriority="high" loading="eager"')}<div class="hero-badge">${m.badge[0]}<small>${m.badge[1]}</small></div></div>
   </div>
 </section>
-${m.badges ? `<div class="stats"><div class="wrap">${m.badges.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}<div class="stat"><b>500 m²</b><span>minimal order</span></div></div></div>${valuesBlock()}` : statsBlock()}
+${m.badges ? `<div class="stats"><div class="wrap">${m.badges.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}${m.booth ? "" : `<div class="stat"><b>500 m²</b><span>minimal order</span></div>`}</div></div>${m.booth ? "" : valuesBlock()}` : statsBlock()}
 <section>
   <div class="wrap">
     <div class="head"><span class="eyebrow">Manfaat</span><h2>${m.benefitsTitle}</h2></div>
@@ -305,7 +310,7 @@ ${m.badges ? `<div class="stats"><div class="wrap">${m.badges.map(([n, l]) => `<
 </section>
 ${m.galleryTitle ? galleryBlock(m.gallery, m.galleryTitle, m.galleryLead, m.galleryContain) : galleryBlock(m.gallery)}
 ${stepsBlock()}
-${m.tables ? termsBlock() : ""}
+${m.tables && !m.booth ? termsBlock() : ""}
 ${clientsBlock()}
 ${faqBlock(m.faq)}
 ${ctaBlock(`Kirim ukuran ruangan Anda, kami hitung kebutuhan ${esc(m.menu)}`, "Tidak perlu paham istilah teknis. Ceritakan masalah suaranya, tim kami menyarankan material, jumlah dan harganya.", m.waText)}
@@ -354,6 +359,12 @@ ${certsBlock()}
   </div>
 </section>
 ${pillarsBlock()}
+<section id="booth">
+  <div class="wrap">
+    <div class="head center"><span class="eyebrow">Booth kedap suara</span><h2>Ruang sunyi siap pakai di tengah kantor yang ramai</h2><p class="lead">Untuk telepon, video call, kerja fokus dan meeting kecil, tanpa membangun ruangan baru.</p></div>
+    <div class="grid g3">${booths.map(card).join("")}</div>
+  </div>
+</section>
 <section class="alt" id="material">
   <div class="wrap">
     <div class="head center"><span class="eyebrow">Material lain</span><h2>Butuh meredam suara tembus, bukan hanya gema?</h2><p class="lead">Untuk suara yang bocor ke ruang lain, kebisingan mesin atau studio, kami juga menyediakan material peredam yang dipakai tim NSA.</p></div>

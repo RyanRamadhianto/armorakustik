@@ -23,7 +23,7 @@ export const stats = [
 
 export const clients = [
   "Daikin", "Panasonic", "Hyundai", "Astra International", "Toyota", "Pertamina",
-  "BPJS Ketenagakerjaan", "Kementerian Perindustrian", "Hotel Mercure", "Momogi",
+  "BPJS Ketenagakerjaan", "Kementerian Perindustrian", "Hotel Mercure", "Momogi", "HW QBIG BSD",
 ];
 
 // Langkah pesan dipakai di semua halaman
