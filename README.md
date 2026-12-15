@@ -9,6 +9,12 @@ Website statis **Akustik Armor by Ningrat Selaras Acoustica**, supplier material
 
 ```
 index.html                  Beranda
+glass-wool-panel/           ARMOR Glass Wool & Fiberglass Panel
+acoustic-ceiling-tiles/     ARMOR Acoustic Ceiling Tiles
+cloud-panel/                ARMOR Cloud Panel (Circle, Square, Hexagon)
+baffle/                     ARMOR Rectangular & Wave Baffle
+fabric-wall-panel/          ARMOR Fabric Wrapped Wall Panel
+sandwich-panel/             ARMOR Plus+ & ARMOR Ultra
 insulasi-peredam/           Rockwool & Glasswool
 panel-akustik/              Panel akustik dinding
 plafon-akustik/             Plafon akustik
@@ -17,8 +23,10 @@ material-kedap-suara/       Pintu peredam, seal, papan, peredam getaran
 tentang/  kontak/  404.html
 assets/css/style.css        Tampilan
 assets/img/                 Foto proyek NSA (webp)
+assets/img/armor/           Foto produk dari katalog ARMOR 2026
 assets/logo/                Logo Akustik Armor
-_build/content.mjs          SEMUA teks halaman (edit di sini)
+_build/content.mjs          Teks umum, kontak & material lain
+_build/products.mjs         Produk ARMOR (dari katalog 2026), ketentuan order, 6 pilar
 _build/build.mjs            Generator HTML
 ```
 

@@ -30,7 +30,7 @@ export const clients = [
 export const steps = [
   ["Kirim kebutuhan", "Chat WhatsApp: jenis ruangan, ukuran (P × L × T) dan masalah suaranya. Foto ruangan sangat membantu."],
   ["Rekomendasi & harga", "Tim teknis menyusun daftar material, jumlah dan ketebalan yang pas, lengkap dengan penawaran tertulis."],
-  ["Konfirmasi & kirim", "Setelah setuju, material disiapkan dari workshop Bogor dan dikirim ke lokasi Anda."],
+  ["DP & produksi", "Setelah setuju, bayar DP 50%. Produk standar siap dalam 2–3 minggu, pelunasan sebelum dikirim."],
   ["Pasang sendiri atau dibantu", "Dapat panduan pemasangan gratis, atau minta tim NSA yang memasang sampai selesai."],
 ];
 
@@ -131,7 +131,7 @@ export const materials = [
       ["Panel akustik bisa membuat ruangan kedap suara?", "Panel akustik mengurangi gema di dalam ruangan, bukan menahan suara tembus ke luar. Kalau masalahnya suara bocor ke ruang lain, Anda butuh insulasi dan material kedap. Kami bantu memastikan mana yang Anda perlukan."],
       ["Berapa banyak panel yang dibutuhkan?", "Biasanya cukup sebagian bidang dinding, tidak perlu menutup semuanya. Kirim ukuran dan fungsi ruangan, kami hitung luas panel yang efektif."],
       ["Bisa pilih warna dan bentuk sendiri?", "Bisa. Panel PET tersedia banyak warna dan bisa dipotong hexagon, persegi atau pola khusus sesuai desain Anda."],
-      ["Apakah ada minimal order?", "Tidak ada minimal luas ruangan. Untuk pesanan kecil, kami tetap bantu hitung kebutuhan."],
+      ["Apakah ada minimal order?", "Ya. Minimal order 500 m² atau 75 pcs per pesanan. Kami bantu menghitung kebutuhan Anda agar sesuai."],
     ],
   },
   {
@@ -306,5 +306,10 @@ export const icons = {
   truck: '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
   badge: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/>',
   chat: '<path d="M4 5h16v11H9l-5 4V5z"/>',
+  drop: '<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',
+  leaf: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/>',
+  recycle: '<path d="M7 19H4l3-5M17 19h3l-3-5M9 5l3-2 3 2"/><path d="M7 14l5-9 5 9"/>',
+  cloud: '<path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.3 3.3 0 007 18z"/>',
+  wind: '<path d="M3 8h11a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h8"/>',
   hammer: '<path d="M14 4l6 6-3 3-6-6z"/><path d="M11 7L3 15l3 3 8-8"/>',
 };

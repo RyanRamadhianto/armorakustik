@@ -3,12 +3,15 @@
 // Ganti domain:            SITE_URL=https://armorakustik.com node _build/build.mjs
 import { writeFileSync, mkdirSync } from "node:fs";
 import { site, stats, clients, steps, materials, icons } from "./content.mjs";
+import { products, terms, pillars, certs } from "./products.mjs";
+const allPages = [...products, ...materials];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const strip = (s) => s.replace(/<[^>]+>/g, "");
 const wa = (text) => `https://wa.me/${site.wa}?text=${encodeURIComponent(text)}`;
 const img = (name, alt, attrs = "") =>
   `<img src="/assets/img/${name}.webp" alt="${esc(alt)}" loading="lazy" decoding="async" ${attrs}>`;
+const imgC = (name, alt, contain, attrs = "") => img(name, alt, (contain ? 'class="contain" ' : "") + attrs);
 const icon = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k] || icons.layers}</svg>`;
 const waIcon =
@@ -46,9 +49,9 @@ function layout({ path, title, description, body, current, schema = [] }) {
     },
     ...schema,
   ];
-  const navItems = materials
-    .map((m) => `<li><a href="/${m.slug}/"${current === m.slug ? ' aria-current="page"' : ""}>${esc(m.menu)}</a></li>`)
-    .join("");
+  const li = (m) => `<li><a href="/${m.slug}/"${current === m.slug ? ' aria-current="page"' : ""}>${esc(m.menu)}</a></li>`;
+  const navProducts = products.map(li).join("");
+  const navItems = materials.map(li).join("");
   const cur = (k) => (current === k ? ' aria-current="page"' : "");
   return `<!doctype html>
 <html lang="id">
@@ -82,7 +85,9 @@ function layout({ path, title, description, body, current, schema = [] }) {
     <button class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
       <li><a href="/"${cur("home")}>Beranda</a></li>
-      <li class="has-sub"><a href="/#material">Material</a><ul class="sub">${navItems}</ul></li>
+      <li class="has-sub"><a href="/#produk-armor">Produk ARMOR</a><ul class="sub">${navProducts}</ul></li>
+      <li class="has-sub"><a href="/#material">Material Lain</a><ul class="sub">${navItems}</ul></li>
+      <li><a href="/#ketentuan">Ketentuan</a></li>
       <li><a href="/tentang/"${cur("tentang")}>Tentang</a></li>
       <li><a href="/kontak/"${cur("kontak")}>Kontak</a></li>
       <li><a class="btn btn-wa nav-cta" href="${wa(defaultWa)}" target="_blank" rel="noopener">${waIcon}Minta Harga</a></li>
@@ -97,10 +102,12 @@ ${body}
     <div class="foot-grid">
       <div>
         <img src="/assets/logo/Akustik-Armor-Logo-Horizontal-Putih.svg" alt="Akustik Armor" width="597" height="216" loading="lazy">
-        <p>Supplier material peredam suara dan akustik dari tim <a href="${site.parent.url}" target="_blank" rel="noopener">Ningrat Selaras Acoustica</a>. Rekomendasi gratis, kirim dari workshop Bogor.</p>
+        <p>Supplier material peredam suara dan akustik dari tim <a href="${site.parent.url}" target="_blank" rel="noopener">Ningrat Selaras Acoustica</a>. Panel, plafon dan baffle akustik ARMOR bersertifikat CE, plus rekomendasi teknis gratis.</p>
       </div>
       <div>
-        <h4>Material</h4>
+        <h4>Produk ARMOR</h4>
+        <ul>${products.map((m) => `<li><a href="/${m.slug}/">${esc(m.menu)}</a></li>`).join("")}</ul>
+        <h4 style="margin-top:22px">Material lain</h4>
         <ul>${materials.map((m) => `<li><a href="/${m.slug}/">${esc(m.menu)}</a></li>`).join("")}</ul>
       </div>
       <div>
@@ -157,11 +164,35 @@ const clientsBlock = () => `
   </div>
 </section>`;
 
-const galleryBlock = (items, title = "Dipakai di proyek nyata, bukan foto stok") => `
+const galleryBlock = (items, title = "Dipakai di proyek nyata, bukan foto stok", lead = "Foto proyek yang dikerjakan tim Ningrat Selaras Acoustica.", contain = false) => `
 <section class="dark">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Bukti lapangan</span><h2>${title}</h2><p class="lead">Foto proyek yang dikerjakan tim Ningrat Selaras Acoustica.</p></div>
-    <div class="gallery">${items.map(([f, c]) => `<figure>${img(f, c)}<figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>
+    <div class="head"><span class="eyebrow">Bukti lapangan</span><h2>${title}</h2><p class="lead">${lead}</p></div>
+    <div class="gallery">${items.map(([f, c]) => `<figure>${imgC(f, c, contain)}<figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>
+  </div>
+</section>`;
+
+const termsBlock = (cls = "") => `
+<section class="${cls}" id="ketentuan">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Ketentuan pemesanan</span>
+      <h2>Ketentuan pemesanan produk ARMOR</h2>
+      <div class="table-wrap"><table><tbody>${terms.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table></div>
+      <p class="note">Sesuai ARMOR Acoustic Product Catalogue 2026. Harga dan estimasi kirim ke lokasi Anda dicantumkan di penawaran tertulis.</p>
+      <div class="btn-row" style="margin-top:18px"><a class="btn btn-wa" href="${wa(defaultWa)}" target="_blank" rel="noopener">${waIcon}Minta penawaran</a></div>
+    </div>
+    <div class="media-first">${img("armor/pengiriman-kontainer", "Pengiriman panel akustik ARMOR dengan kontainer")}</div>
+  </div>
+</section>`;
+
+const certsBlock = () => `<div class="certs"><div class="wrap">${certs.map((c) => `<span>${esc(c)}</span>`).join("")}</div></div>`;
+
+const pillarsBlock = () => `
+<section class="dark">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">The 6 Pillars</span><h2>Enam alasan produk ARMOR dipakai arsitek & kontraktor</h2><p class="lead">Lebih dari dua dekade pengalaman manufaktur panel dan plafon akustik.</p></div>
+    <div class="grid g3">${pillars.map(([k, t, d]) => `<div class="card"><div class="icon">${icon(k)}</div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
   </div>
 </section>`;
 
@@ -187,13 +218,14 @@ const ctaBlock = (title, text, waText) => `
       <h2>${title}</h2>
       <p class="lead">${text}</p>
       <div class="btn-row"><a class="btn btn-wa" href="${wa(waText)}" target="_blank" rel="noopener">${waIcon}Chat & minta harga</a><a class="btn btn-ghost" href="tel:+6285718062597">Telepon ${site.phone}</a></div>
-      <p class="reassure">Konsultasi dan hitung kebutuhan gratis · Tanpa minimal luas ruangan · Balasan di jam kerja</p>
+      <p class="reassure">Konsultasi dan hitung kebutuhan gratis · Penawaran tertulis · Balasan di jam kerja</p>
     </div>
     <ul class="contact-list">
       <li><b>WhatsApp:</b> <a href="${wa(waText)}" target="_blank" rel="noopener">${site.phone}</a></li>
       <li><b>Email:</b> <a href="mailto:${site.email}">${site.email}</a></li>
       <li><b>Jam kerja:</b> ${site.hours.join(" · ")}</li>
-      <li><b>Workshop:</b> Gunungputri, Kab. Bogor</li>
+      <li><b>Kantor:</b> Gunungputri, Kab. Bogor</li>
+      <li><b>Minimal order:</b> 500 m² atau 75 pcs</li>
     </ul>
   </div>
 </section>`;
@@ -207,6 +239,26 @@ const breadcrumb = (name, path) => ({
   ],
 });
 
+// ---------- Tabel spesifikasi ----------
+function specTables(m) {
+  if (!m.tables) {
+    return `<div class="head"><span class="eyebrow">Spesifikasi</span><h2>${m.specTitle}</h2><p class="lead">Tidak yakin harus pilih yang mana? Ceritakan ruangannya, kami yang menyarankan.</p></div>
+    <div class="table-wrap"><table><thead><tr><th>Material</th><th>Varian</th><th>Cocok untuk</th></tr></thead><tbody>
+      ${m.spec.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="note">${esc(m.specNote)}</p>`;
+  }
+  return `<div class="head"><span class="eyebrow">Spesifikasi teknis</span><h2>Data dari katalog ARMOR 2026</h2><p class="lead">Tidak yakin ukuran dan ketebalan mana yang tepat? Ceritakan ruangannya, kami yang menyarankan.</p></div>
+    ${m.tables
+      .map(
+        (t) => `<h3 style="margin-top:28px">${esc(t.title)}</h3>
+    <div class="table-wrap"><table><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>
+      ${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}`
+      )
+      .join("")}`;
+}
+
 // ---------- Halaman material ----------
 function materialPage(m) {
   const path = `/${m.slug}/`;
@@ -217,13 +269,13 @@ function materialPage(m) {
       <span class="eyebrow">${m.eyebrow}</span>
       <h1>${m.h1}</h1>
       <p class="lead">${m.lead}</p>
-      <div class="btn-row"><a class="btn btn-wa" href="${wa(m.waText)}" target="_blank" rel="noopener">${waIcon}Minta harga ${esc(m.menu.toLowerCase())}</a><a class="btn btn-ghost" href="#spesifikasi">Lihat pilihan</a></div>
-      <p class="reassure">Hitung kebutuhan gratis · Material yang dipakai di 500+ proyek tim NSA</p>
+      <div class="btn-row"><a class="btn btn-wa" href="${wa(m.waText)}" target="_blank" rel="noopener">${waIcon}Minta harga</a><a class="btn btn-ghost" href="#spesifikasi">Lihat pilihan</a></div>
+      <p class="reassure">${m.tables ? "Spesifikasi dari katalog ARMOR 2026 · Minimal order 500 m² / 75 pcs" : "Hitung kebutuhan gratis · Material yang dipakai di 500+ proyek tim NSA"}</p>
     </div>
-    <div class="hero-media">${img(m.hero[0], m.hero[1], 'fetchpriority="high" loading="eager"')}<div class="hero-badge">${m.badge[0]}<small>${m.badge[1]}</small></div></div>
+    <div class="hero-media${m.contain ? " on-white" : ""}">${imgC(m.hero[0], m.hero[1], m.contain, 'fetchpriority="high" loading="eager"')}<div class="hero-badge">${m.badge[0]}<small>${m.badge[1]}</small></div></div>
   </div>
 </section>
-${statsBlock()}
+${m.badges ? `<div class="stats"><div class="wrap">${m.badges.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}<div class="stat"><b>500 m²</b><span>minimal order</span></div></div></div>` : statsBlock()}
 <section>
   <div class="wrap">
     <div class="head"><span class="eyebrow">Manfaat</span><h2>${m.benefitsTitle}</h2></div>
@@ -232,17 +284,13 @@ ${statsBlock()}
 </section>
 <section class="alt" id="spesifikasi">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Spesifikasi</span><h2>${m.specTitle}</h2><p class="lead">Tidak yakin harus pilih yang mana? Ceritakan ruangannya, kami yang menyarankan.</p></div>
-    <div class="table-wrap"><table><thead><tr><th>Material</th><th>Varian</th><th>Cocok untuk</th></tr></thead><tbody>
-      ${m.spec.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}
-    </tbody></table></div>
-    <p class="note">${esc(m.specNote)}</p>
+    ${specTables(m)}
     <div class="btn-row" style="margin-top:22px"><a class="btn btn-wa" href="${wa(m.waText)}" target="_blank" rel="noopener">${waIcon}Tanya stok & harga terbaru</a></div>
   </div>
 </section>
 <section>
   <div class="wrap split">
-    <div class="media-first">${img(m.useImg[0], m.useImg[1])}</div>
+    <div class="media-first${m.useContain ? " on-white" : ""}">${imgC(m.useImg[0], m.useImg[1], m.useContain)}</div>
     <div>
       <span class="eyebrow">Aplikasi</span>
       <h2>${m.useTitle}</h2>
@@ -251,11 +299,12 @@ ${statsBlock()}
     </div>
   </div>
 </section>
-${galleryBlock(m.gallery)}
+${m.galleryTitle ? galleryBlock(m.gallery, m.galleryTitle, m.galleryLead, m.galleryContain) : galleryBlock(m.gallery)}
 ${stepsBlock()}
+${m.tables ? termsBlock() : ""}
 ${clientsBlock()}
 ${faqBlock(m.faq)}
-${ctaBlock(`Kirim ukuran ruangan Anda, kami hitung ${esc(m.menu.toLowerCase())} yang dibutuhkan`, "Tidak perlu paham istilah teknis. Ceritakan masalah suaranya, tim kami menyarankan material, jumlah dan harganya.", m.waText)}
+${ctaBlock(`Kirim ukuran ruangan Anda, kami hitung kebutuhan ${esc(m.menu)}`, "Tidak perlu paham istilah teknis. Ceritakan masalah suaranya, tim kami menyarankan material, jumlah dan harganya.", m.waText)}
 `;
   return layout({
     path,
@@ -269,80 +318,86 @@ ${ctaBlock(`Kirim ukuran ruangan Anda, kami hitung ${esc(m.menu.toLowerCase())} 
 
 // ---------- Beranda ----------
 const homeFaq = [
-  ["Akustik Armor itu siapa?", "Akustik Armor adalah lini supplier material dari Ningrat Selaras Acoustica (NSA), kontraktor peredam suara dan akustik di Bogor. Material yang kami jual sama dengan yang dipakai tim NSA di proyek-proyeknya."],
-  ["Saya tidak tahu material apa yang dibutuhkan. Bagaimana?", "Itu hal biasa. Kirim foto dan ukuran ruangan serta masalah suaranya lewat WhatsApp. Tim kami merekomendasikan jenis, jumlah dan ketebalan material secara gratis."],
-  ["Apa bedanya meredam suara dan akustik ruangan?", "Meredam (kedap suara) mencegah suara tembus ke luar atau masuk ke dalam, memakai insulasi, papan berlapis dan pintu peredam. Akustik ruangan mengatur gema di dalam, memakai panel, plafon akustik dan diffuser. Banyak ruangan butuh keduanya."],
-  ["Bisa beli material saja tanpa jasa pasang?", "Bisa. Anda dapat panduan pemasangan gratis. Jika ingin dipasang, tim NSA siap mengerjakan dengan penawaran terpisah."],
-  ["Apakah ada minimal pembelian?", "Tidak ada minimal luas ruangan. Kebutuhan kecil untuk satu kamar pun kami bantu hitung."],
+  ["Akustik Armor itu siapa?", "Akustik Armor menjual panel, plafon dan baffle akustik ARMOR serta material peredam lain, didukung tim teknis Ningrat Selaras Acoustica (NSA), kontraktor peredam suara dan akustik dengan 500+ proyek."],
+  ["Produk ARMOR punya sertifikat apa?", "Ceiling panel ARMOR bersertifikat CE, serapan suara kelas A (EN ISO 354), tahan api A2 (EN 13501) dan VOC A+. Panel fiberglass ARMOR berperingkat tahan api A1–A2."],
+  ["Berapa minimal order dan lama produksinya?", "Minimal order 500 m² atau 75 pcs per pesanan. Produk standar siap dalam 2–3 minggu, dengan DP 50% dan pelunasan 50% sebelum dikirim."],
+  ["Saya tidak tahu produk mana yang cocok. Bagaimana?", "Kirim foto dan ukuran ruangan serta masalah suaranya lewat WhatsApp. Tim kami merekomendasikan produk, ukuran dan jumlahnya secara gratis."],
+  ["Bisa sekalian dipasang?", "Bisa. Pemasangan dapat dikerjakan tim NSA dengan penawaran terpisah."],
 ];
 
 function homePage() {
+  const card = (m) =>
+    `<a class="card card-img" href="/${m.slug}/">${imgC(m.hero[0], m.hero[1], m.contain)}<div class="body"><span class="num">${m.eyebrow.toUpperCase()}</span><h3 style="margin-top:6px">${esc(m.menu)}</h3><p>${esc(m.card)}</p><span class="more">Lihat spesifikasi →</span></div></a>`;
   const body = `
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Supplier material peredam suara & akustik</span>
-      <h1>Material peredam yang <em>tepat untuk ruangan Anda</em>, dihitung oleh ahlinya</h1>
-      <p class="lead">Rockwool, panel akustik, plafon akustik, material studio dan pintu kedap suara. Semuanya dipakai di 500+ proyek tim Ningrat Selaras Acoustica. Kirim ukuran ruangan, kami rekomendasikan material dan jumlahnya secara gratis.</p>
-      <div class="btn-row"><a class="btn btn-wa" href="${wa(defaultWa)}" target="_blank" rel="noopener">${waIcon}Minta rekomendasi gratis</a><a class="btn btn-ghost" href="#material">Lihat material</a></div>
-      <p class="reassure">Tanpa minimal luas ruangan · Kirim dari workshop Bogor · Bisa sekalian dipasang tim NSA</p>
+      <span class="eyebrow">Block the noise. Keep the comfort.</span>
+      <h1>Panel & plafon akustik ARMOR, <em>tahan api A2 dan NRC hingga 0.9</em></h1>
+      <p class="lead">Ceiling tiles bersertifikat CE, cloud panel, baffle, wall panel dan sandwich panel untuk kantor, sekolah, hotel dan gedung komersial. Kirim ukuran ruangan, tim teknis kami rekomendasikan produk dan jumlahnya secara gratis.</p>
+      <div class="btn-row"><a class="btn btn-wa" href="${wa(defaultWa)}" target="_blank" rel="noopener">${waIcon}Minta penawaran</a><a class="btn btn-ghost" href="#produk-armor">Lihat produk</a></div>
+      <p class="reassure">Ceiling panel bersertifikat CE · Tahan api A2 · Low VOC · Minimal order 500 m² / 75 pcs</p>
     </div>
-    <div class="hero-media">${img("ballroom-akustik", "Ballroom hotel dengan panel dan plafon akustik", 'fetchpriority="high" loading="eager"')}<div class="hero-badge">500+ proyek<small>oleh tim Ningrat Selaras Acoustica</small></div></div>
+    <div class="hero-media">${img("armor/kantor-plafon-armor", "Kantor terbuka dengan plafon akustik ARMOR", 'fetchpriority="high" loading="eager"')}<div class="hero-badge">20+ tahun<small>pengalaman manufaktur ARMOR</small></div></div>
   </div>
 </section>
-${statsBlock()}
-<section id="material">
+${certsBlock()}
+<section id="produk-armor">
   <div class="wrap">
-    <div class="head center"><span class="eyebrow">Material</span><h2>Pilih berdasarkan masalah suara Anda</h2><p class="lead">Suara bocor ke ruang lain? Ruangan menggema? Studio terdengar kurang rapi? Mulai dari kategori yang paling dekat dengan masalah Anda.</p></div>
+    <div class="head center"><span class="eyebrow">Produk ARMOR</span><h2>Pilih produk sesuai bidang yang ingin diredam</h2><p class="lead">Plafon menggema? Dinding memantul? Ruangan tinggi tanpa plafon? Mulai dari produk yang paling dekat dengan kebutuhan Anda.</p></div>
+    <div class="grid g3">${products.map(card).join("")}</div>
+  </div>
+</section>
+${pillarsBlock()}
+<section class="alt" id="material">
+  <div class="wrap">
+    <div class="head center"><span class="eyebrow">Material lain</span><h2>Butuh meredam suara tembus, bukan hanya gema?</h2><p class="lead">Untuk suara yang bocor ke ruang lain, kebisingan mesin atau studio, kami juga menyediakan material peredam yang dipakai tim NSA.</p></div>
     <div class="grid g3">
-      ${materials
-        .map(
-          (m) => `<a class="card card-img" href="/${m.slug}/">${img(m.hero[0], m.hero[1])}<div class="body"><span class="num">${m.eyebrow.toUpperCase()}</span><h3 style="margin-top:6px">${esc(m.menu)}</h3><p>${esc(m.card)}</p><span class="more">Lihat pilihan →</span></div></a>`
-        )
-        .join("")}
+      ${materials.map(card).join("")}
       <a class="card" href="${wa(defaultWa)}" target="_blank" rel="noopener" style="background:var(--ink);color:#fff;border-color:var(--ink);justify-content:center">
         <div class="icon" style="background:var(--gold)">${icon("chat")}</div>
         <h3>Masih bingung pilih yang mana?</h3>
-        <p style="color:#cfcac0">Kirim foto ruangan dan ceritakan masalahnya. Kami sarankan kombinasi material yang paling efektif.</p>
+        <p style="color:#cfcac0">Kirim foto ruangan dan ceritakan masalahnya. Kami sarankan kombinasi produk yang paling efektif.</p>
         <span class="more" style="color:var(--gold)">Chat WhatsApp →</span>
       </a>
     </div>
   </div>
 </section>
-<section class="alt">
+<section>
   <div class="wrap split">
     <div>
       <span class="eyebrow">Kenapa Akustik Armor</span>
-      <h2>Beli dari supplier yang juga mengerjakan proyeknya</h2>
-      <p>Toko material biasa menjual barang. Kami menjual material yang setiap hari kami pasang sendiri, jadi kami tahu mana yang efektif dan mana yang hanya membuang biaya.</p>
+      <h2>Produk pabrikan, didampingi tim yang memasangnya setiap hari</h2>
+      <p>Anda mendapat produk ARMOR langsung dari pabrikan, plus saran teknis dari tim Ningrat Selaras Acoustica yang sudah menangani 500+ proyek akustik.</p>
       <ul class="checks">
-        <li><b>Rekomendasi teknis gratis.</b> Jenis, ketebalan dan jumlah dihitung dari ukuran ruangan Anda.</li>
-        <li><b>Material teruji di lapangan.</b> Dipakai di pabrik, hotel, studio dan kantor korporasi.</li>
-        <li><b>Tanpa minimal luas.</b> Satu kamar kos pun kami layani.</li>
+        <li><b>Rekomendasi teknis gratis.</b> Produk, ukuran dan jumlah dihitung dari ruangan Anda.</li>
+        <li><b>Spesifikasi jelas.</b> NRC, kelas tahan api dan ukuran tertulis di setiap produk.</li>
+        <li><b>Custom warna & bentuk.</b> Direkayasa presisi dan dikirim siap pasang.</li>
         <li><b>Bisa sekalian dipasang.</b> Tim NSA siap memasang dan menguji hasilnya.</li>
       </ul>
       <a class="btn btn-wa" href="${wa(defaultWa)}" target="_blank" rel="noopener">${waIcon}Konsultasi gratis</a>
     </div>
-    <div class="media-first">${img("panel-fabric-studio-tv", "Panel akustik fabric di studio TV")}</div>
+    <div class="media-first">${img("armor/ruang-meeting-armor", "Ruang meeting dengan plafon akustik ARMOR")}</div>
   </div>
 </section>
 ${galleryBlock([
-  ["plafon-baffle-ballroom", "Plafon baffle — Hotel 101 Urban Thamrin"],
-  ["panel-akustik-hexagon", "Panel hexagon — Momogi"],
-  ["diffuser-kayu-studio", "Diffuser kayu — FRD Studio Musik"],
-  ["enclosure-mesin-pabrik", "Enclosure mesin — PT Daikin Airconditioning"],
-  ["wedge-anechoic-chamber", "Semi-anechoic chamber — PT Asata"],
-  ["panel-kayu-perforasi", "Panel perforasi — Labyrinth Art Center"],
-])}
-${stepsBlock()}
+  ["armor/wave-baffle", "Wave baffle ARMOR"],
+  ["armor/armor-circle", "Armor Circle cloud panel"],
+  ["armor/fabric-wall-panel", "Fabric wall panel ARMOR"],
+  ["plafon-baffle-ballroom", "Plafon baffle — Hotel 101 Urban Thamrin (NSA)"],
+  ["panel-akustik-hexagon", "Panel hexagon — Momogi (NSA)"],
+  ["wedge-anechoic-chamber", "Semi-anechoic chamber — PT Asata (NSA)"],
+], "Dari katalog ARMOR sampai proyek nyata", "Foto produk ARMOR dan proyek yang dikerjakan tim Ningrat Selaras Acoustica.")}
+${stepsBlock("Pesan dalam 4 langkah")}
+${termsBlock("alt")}
 ${clientsBlock()}
 ${faqBlock(homeFaq)}
-${ctaBlock("Kirim ukuran ruangan, dapatkan daftar material & harga hari ini", "Ceritakan masalah suaranya lewat WhatsApp. Tim teknis kami membalas dengan rekomendasi material, jumlah dan penawaran harga.", defaultWa)}
+${ctaBlock("Kirim ukuran ruangan, dapatkan rekomendasi & penawaran ARMOR", "Ceritakan masalah suaranya lewat WhatsApp. Tim teknis kami membalas dengan rekomendasi produk, jumlah dan penawaran harga.", defaultWa)}
 `;
   return layout({
     path: "/",
-    title: "Akustik Armor — Supplier Material Peredam Suara & Akustik",
-    description: "Jual rockwool, glasswool, panel akustik, plafon akustik, diffuser, bass trap dan material kedap suara. Rekomendasi gratis dari tim Ningrat Selaras Acoustica, kirim dari Bogor.",
+    title: "Akustik Armor — Panel, Plafon & Baffle Akustik ARMOR",
+    description: "Jual panel akustik ARMOR: ceiling tiles bersertifikat CE, cloud panel, baffle, fabric wall panel dan sandwich panel, tahan api A2, NRC hingga 0.9. Plus rockwool & material peredam lain.",
     body,
     current: "home",
     schema: [faqSchema(homeFaq)],
@@ -403,7 +458,7 @@ function contactPage() {
       <h1>Kirim ukuran ruangan, <em>kami balas dengan rekomendasi & harga</em></h1>
       <p class="lead">Cara tercepat: WhatsApp dengan foto ruangan, ukuran (P × L × T) dan masalah suaranya. Tim teknis membalas di jam kerja.</p>
       <div class="btn-row"><a class="btn btn-wa" href="${wa(defaultWa)}" target="_blank" rel="noopener">${waIcon}Chat WhatsApp</a><a class="btn btn-ghost" href="tel:+6285718062597">Telepon</a></div>
-      <p class="reassure">Konsultasi gratis · Tanpa minimal luas ruangan</p>
+      <p class="reassure">Konsultasi gratis · Minimal order produk ARMOR 500 m² / 75 pcs</p>
     </div>
     <div>
       <div class="card" style="color:var(--ink)">
@@ -420,7 +475,7 @@ function contactPage() {
 </section>
 <section>
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Lokasi</span><h2>Workshop & kantor di Gunungputri, Bogor</h2></div>
+    <div class="head"><span class="eyebrow">Lokasi</span><h2>Kantor di Gunungputri, Bogor</h2></div>
     <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta lokasi Akustik Armor" src="https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed"></iframe>
   </div>
 </section>
@@ -439,7 +494,7 @@ ${ctaBlock("Siap? Kirim pesan sekarang", "Rekomendasi material dan penawaran har
   return layout({
     path: "/kontak/",
     title: "Kontak Akustik Armor — WhatsApp, Alamat & Jam Kerja",
-    description: "Hubungi Akustik Armor via WhatsApp +62 857-1806-2597 untuk rekomendasi dan harga material peredam suara. Workshop di Gunungputri, Bogor.",
+    description: "Hubungi Akustik Armor via WhatsApp +62 857-1806-2597 untuk rekomendasi dan harga material peredam suara. Kantor di Gunungputri, Bogor.",
     body,
     current: "kontak",
     schema: [breadcrumb("Kontak", "/kontak/")],
@@ -464,12 +519,12 @@ const out = (p, html) => {
   console.log("✓", p);
 };
 out("index.html", homePage());
-for (const m of materials) out(`${m.slug}/index.html`, materialPage(m));
+for (const m of allPages) out(`${m.slug}/index.html`, materialPage(m));
 out("tentang/index.html", aboutPage());
 out("kontak/index.html", contactPage());
 out("404.html", notFound());
 
-const urls = ["/", ...materials.map((m) => `/${m.slug}/`), "/tentang/", "/kontak/"];
+const urls = ["/", ...allPages.map((m) => `/${m.slug}/`), "/tentang/", "/kontak/"];
 const today = new Date().toISOString().slice(0, 10);
 out(
   "sitemap.xml",

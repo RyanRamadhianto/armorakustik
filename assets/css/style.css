@@ -198,3 +198,14 @@ td:first-child{font-weight:700;white-space:nowrap}
   .brand img{height:48px;margin-left:-10px}
   .btn{width:100%;justify-content:center}
 }
+
+/* Produk ARMOR */
+img.contain{object-fit:contain !important;background:#fff;padding:14px}
+.hero-media.on-white img,.on-white img{background:#fff}
+.certs{background:#fff;border-bottom:1px solid var(--line)}
+.certs .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;padding-top:18px;padding-bottom:18px}
+.certs span{font-size:.82rem;font-weight:700;color:var(--ink-soft);display:inline-flex;align-items:center;gap:8px}
+.certs span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.stats .wrap{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#ketentuan td:first-child{width:180px}
+.sub{min-width:280px}
