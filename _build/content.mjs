@@ -11,6 +11,10 @@ export const site = {
   address: "Kp. Parungdengdek, RT 003/010, Desa Wanaherang, Kec. Gunungputri, Kab. Bogor, Jawa Barat 16965",
   hours: ["Senin–Jumat 09.00–17.00 WIB", "Sabtu 10.00–16.00 WIB"],
   mapQuery: "Kp. Parungdengdek, Wanaherang, Gunungputri, Bogor",
+  // Lokasi Google: "New Office PT. Ningrat Selaras Acoustica (NSA)"
+  mapName: "New Office PT. Ningrat Selaras Acoustica (NSA)",
+  mapShare: "https://share.google/6Y80tLRHAPUCDPK4w",
+  geo: { lat: -6.4320082, lng: 106.9443544 },
   parent: { name: "Ningrat Selaras Acoustica", url: "https://ningratselarasacoustica.com" },
 };
 

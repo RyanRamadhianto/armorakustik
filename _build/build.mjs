@@ -37,6 +37,8 @@ function layout({ path, title, description, body, current, schema = [] }) {
       telephone: site.phone,
       email: site.email,
       parentOrganization: { "@type": "Organization", name: site.parent.name, url: site.parent.url },
+      geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+      hasMap: site.mapShare,
       address: {
         "@type": "PostalAddress",
         streetAddress: "Kp. Parungdengdek, RT 003/010, Desa Wanaherang",
@@ -132,7 +134,7 @@ ${body}
           <li><a href="${wa(defaultWa)}" target="_blank" rel="noopener">WhatsApp ${site.phone}</a></li>
           <li><a href="mailto:${site.email}">${site.email}</a></li>
           <li>${site.hours.join("<br>")}</li>
-          <li>${site.address}</li>
+          <li><a href="${site.mapShare}" target="_blank" rel="noopener">${site.address}<br><b style="color:#fff">Lihat di Google Maps →</b></a></li>
         </ul>
       </div>
     </div>
@@ -233,7 +235,7 @@ const ctaBlock = (title, text, waText) => `
       <li><b>WhatsApp:</b> <a href="${wa(waText)}" target="_blank" rel="noopener">${site.phone}</a></li>
       <li><b>Email:</b> <a href="mailto:${site.email}">${site.email}</a></li>
       <li><b>Jam kerja:</b> ${site.hours.join(" · ")}</li>
-      <li><b>Kantor:</b> Gunungputri, Kab. Bogor</li>
+      <li><b>Kantor:</b> <a href="${site.mapShare}" target="_blank" rel="noopener">Gunungputri, Kab. Bogor (lihat peta)</a></li>
       <li><b>Minimal order:</b> 500 m² atau 75 pcs</li>
     </ul>
   </div>
@@ -483,7 +485,7 @@ function contactPage() {
           <li><b>WhatsApp & telepon:</b> <a href="${wa(defaultWa)}" target="_blank" rel="noopener">${site.phone}</a></li>
           <li><b>Email:</b> <a href="mailto:${site.email}">${site.email}</a></li>
           <li><b>Jam kerja:</b> ${site.hours.join(", ")}</li>
-          <li><b>Alamat:</b> ${site.address}</li>
+          <li><b>Alamat:</b> ${site.address} · <a href="${site.mapShare}" target="_blank" rel="noopener">Google Maps</a></li>
         </ul>
       </div>
     </div>
@@ -492,7 +494,11 @@ function contactPage() {
 <section>
   <div class="wrap">
     <div class="head"><span class="eyebrow">Lokasi</span><h2>Kantor di Gunungputri, Bogor</h2></div>
-    <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta lokasi Akustik Armor" src="https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed"></iframe>
+    <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta lokasi ${esc(site.mapName)}" src="https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=17&hl=id&output=embed"></iframe>
+    <div class="map-info">
+      <div><b>${esc(site.mapName)}</b><br>${site.address}</div>
+      <div class="btn-row"><a class="btn btn-gold" href="${site.mapShare}" target="_blank" rel="noopener">Buka di Google Maps</a><a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}" target="_blank" rel="noopener">Petunjuk arah</a></div>
+    </div>
   </div>
 </section>
 <section class="alt">
