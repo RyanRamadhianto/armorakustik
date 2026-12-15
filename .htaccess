@@ -1,0 +1,21 @@
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+# Jangan tampilkan file internal repo
+RedirectMatch 404 ^/(\.git|_build)(/|$)
+RedirectMatch 404 ^/README\.md$
+
+# Paksa HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Cache aset statis
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+</IfModule>
