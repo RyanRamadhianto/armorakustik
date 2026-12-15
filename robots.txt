@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://armor.ningratselarasacoustica.com/sitemap.xml
