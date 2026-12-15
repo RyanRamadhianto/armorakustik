@@ -3,7 +3,7 @@
 // Ganti domain:            SITE_URL=https://armorakustik.com node _build/build.mjs
 import { writeFileSync, mkdirSync } from "node:fs";
 import { site, stats, clients, steps, materials, icons } from "./content.mjs";
-import { products, terms, pillars, certs } from "./products.mjs";
+import { products, terms, pillars, certs, values } from "./products.mjs";
 const allPages = [...products, ...materials];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -29,7 +29,7 @@ function layout({ path, title, description, body, current, schema = [] }) {
       name: site.name,
       description: site.tagline,
       url: site.url + "/",
-      logo: site.url + "/assets/logo/Akustik-Armor-Logo-Horizontal-Hitam.svg",
+      logo: site.url + "/assets/logo/armor-logo.png",
       image: site.url + "/assets/og-image.jpg",
       telephone: site.phone,
       email: site.email,
@@ -81,7 +81,7 @@ function layout({ path, title, description, body, current, schema = [] }) {
 <body>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Akustik Armor — beranda"><img src="/assets/logo/Akustik-Armor-Logo-Horizontal-Hitam.svg" alt="Akustik Armor by Ningrat Selaras Acoustica" width="597" height="216"></a>
+    <a class="brand" href="/" aria-label="Akustik Armor — beranda"><img src="/assets/logo/armor-logo.png" alt="ARMOR — Thermal Insulation, Noise Insulation" width="1200" height="472"></a>
     <button class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
       <li><a href="/"${cur("home")}>Beranda</a></li>
@@ -101,7 +101,7 @@ ${body}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img src="/assets/logo/Akustik-Armor-Logo-Horizontal-Putih.svg" alt="Akustik Armor" width="597" height="216" loading="lazy">
+        <img src="/assets/logo/armor-logo-putih.png" alt="ARMOR" width="1200" height="472" loading="lazy">
         <p>Supplier material peredam suara dan akustik dari tim <a href="${site.parent.url}" target="_blank" rel="noopener">Ningrat Selaras Acoustica</a>. Panel, plafon dan baffle akustik ARMOR bersertifikat CE, plus rekomendasi teknis gratis.</p>
       </div>
       <div>
@@ -185,6 +185,8 @@ const termsBlock = (cls = "") => `
     <div class="media-first">${img("armor/pengiriman-kontainer", "Pengiriman panel akustik ARMOR dengan kontainer")}</div>
   </div>
 </section>`;
+
+const valuesBlock = () => `<div class="values"><div class="wrap">${values.map(([k, t, d]) => `<div class="value">${icon(k)}<div><b>${t}</b><span>${d}</span></div></div>`).join("")}</div></div>`;
 
 const certsBlock = () => `<div class="certs"><div class="wrap">${certs.map((c) => `<span>${esc(c)}</span>`).join("")}</div></div>`;
 
@@ -275,7 +277,7 @@ function materialPage(m) {
     <div class="hero-media${m.contain ? " on-white" : ""}">${imgC(m.hero[0], m.hero[1], m.contain, 'fetchpriority="high" loading="eager"')}<div class="hero-badge">${m.badge[0]}<small>${m.badge[1]}</small></div></div>
   </div>
 </section>
-${m.badges ? `<div class="stats"><div class="wrap">${m.badges.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}<div class="stat"><b>500 m²</b><span>minimal order</span></div></div></div>` : statsBlock()}
+${m.badges ? `<div class="stats"><div class="wrap">${m.badges.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}<div class="stat"><b>500 m²</b><span>minimal order</span></div></div></div>${valuesBlock()}` : statsBlock()}
 <section>
   <div class="wrap">
     <div class="head"><span class="eyebrow">Manfaat</span><h2>${m.benefitsTitle}</h2></div>
@@ -341,6 +343,7 @@ function homePage() {
     <div class="hero-media">${img("armor/kantor-plafon-armor", "Kantor terbuka dengan plafon akustik ARMOR", 'fetchpriority="high" loading="eager"')}<div class="hero-badge">20+ tahun<small>pengalaman manufaktur ARMOR</small></div></div>
   </div>
 </section>
+${valuesBlock()}
 ${certsBlock()}
 <section id="produk-armor">
   <div class="wrap">
@@ -355,7 +358,7 @@ ${pillarsBlock()}
     <div class="grid g3">
       ${materials.map(card).join("")}
       <a class="card" href="${wa(defaultWa)}" target="_blank" rel="noopener" style="background:var(--ink);color:#fff;border-color:var(--ink);justify-content:center">
-        <div class="icon" style="background:var(--gold)">${icon("chat")}</div>
+        <div class="icon" style="background:var(--gold-deep)">${icon("chat")}</div>
         <h3>Masih bingung pilih yang mana?</h3>
         <p style="color:#cfcac0">Kirim foto ruangan dan ceritakan masalahnya. Kami sarankan kombinasi produk yang paling efektif.</p>
         <span class="more" style="color:var(--gold)">Chat WhatsApp →</span>

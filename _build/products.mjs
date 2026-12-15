@@ -9,6 +9,13 @@ export const terms = [
   ["Kualitas", "QC ketat dari bahan baku; hanya produk grade A yang dikirim"],
 ];
 
+export const values = [
+  ["hand", "Tidak gatal", "Tepi panel tersegel dan permukaan terlapis, serat tidak lepas. Aman disentuh dan dipasang."],
+  ["thermometer", "Meredam panas", "Berfungsi sebagai insulasi termal: panas dari atap dan dinding tertahan, ruangan lebih sejuk dan AC lebih hemat."],
+  ["sparkle", "Bebas debu", "Tidak rontok dan tidak berdebu. Permukaan higienis, bahan anorganik tahan jamur dan bakteri."],
+  ["flame", "Tahan api", "Peringkat tahan api A1–A2: tidak menyebarkan api, minim asap, tanpa tetesan bara."],
+];
+
 export const pillars = [
   ["mic", "Serapan suara tinggi", "Produk custom ARMOR dirancang mencapai nilai NRC tertinggi di kelasnya, hingga 0.85–0.9."],
   ["shield", "Tahan api kelas A", "Panel fiberglass ARMOR berperingkat A1–A2: tidak menyebarkan api, tidak berasap, tidak meneteskan bara."],

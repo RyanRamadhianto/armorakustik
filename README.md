@@ -24,7 +24,7 @@ tentang/  kontak/  404.html
 assets/css/style.css        Tampilan
 assets/img/                 Foto proyek NSA (webp)
 assets/img/armor/           Foto produk dari katalog ARMOR 2026
-assets/logo/                Logo Akustik Armor
+assets/logo/                Logo ARMOR (dari e-catalogue 2026): armor-logo.png, armor-logo-putih.png, armor-emblem.png
 _build/content.mjs          Teks umum, kontak & material lain
 _build/products.mjs         Produk ARMOR (dari katalog 2026), ketentuan order, 6 pilar
 _build/build.mjs            Generator HTML
