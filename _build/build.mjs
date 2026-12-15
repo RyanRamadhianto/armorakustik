@@ -1,7 +1,9 @@
 // Generator halaman statis Akustik Armor.
 // Jalankan dari root repo:  node _build/build.mjs
 // Ganti domain:            SITE_URL=https://armorakustik.com node _build/build.mjs
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+const cssVer = createHash("md5").update(readFileSync("assets/css/style.css")).digest("hex").slice(0, 8);
 import { site, stats, clients, steps, materials, icons } from "./content.mjs";
 import { products, terms, pillars, certs, values } from "./products.mjs";
 const allPages = [...products, ...materials];
@@ -75,7 +77,7 @@ function layout({ path, title, description, body, current, schema = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=${cssVer}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
 <body>
